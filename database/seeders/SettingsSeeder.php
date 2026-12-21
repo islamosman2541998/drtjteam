@@ -88,6 +88,7 @@ class SettingsSeeder extends Seeder
             'preloader_accent' => '#1aa439',
             'preloader_dark' => '#162e38',
             'preloader_text' => $t('', ''),
+            'preloader_min_seconds' => 3,
             'preloader_max_seconds' => 6,
 
             // Login page

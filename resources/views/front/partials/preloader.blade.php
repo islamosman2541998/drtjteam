@@ -11,6 +11,26 @@
     <p class="dt-preloader__text">{{ $loadingText }}</p>
   @endif
 </div>
-<script>setTimeout(function(){document.body.classList.add('aux-page-preload-done');var l=document.getElementById('pagePreloadLoading');if(l)l.style.display='none';},{{ (int) setting('preloader_max_seconds', 6) * 1000 }});</script>
+<script>
+(function () {
+  var start = Date.now(),
+      minMs = {{ (int) round((float) setting('preloader_min_seconds', 3) * 1000) }},
+      maxMs = {{ (int) setting('preloader_max_seconds', 6) * 1000 }},
+      done = false;
+  function hide() {
+    if (done) return;
+    done = true;
+    document.body.classList.add('aux-page-preload-done');
+    var l = document.getElementById('pagePreloadLoading');
+    if (!l) return;
+    l.classList.add('dt-preloader--done');
+    setTimeout(function () { l.style.setProperty('display', 'none', 'important'); }, 1300);
+  }
+  window.addEventListener('load', function () {
+    setTimeout(hide, Math.max(0, minMs - (Date.now() - start)));
+  });
+  setTimeout(hide, Math.max(maxMs, minMs));
+})();
+</script>
 @endif
 <div id="inner-body">

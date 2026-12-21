@@ -18,7 +18,8 @@ class PageCache
             return $next($request);
         }
 
-        $key = 'page.'.SiteCache::pageVersion().'.'.md5($request->getRequestUri());
+        // asset_version is part of the key so bumping it never serves pages that link old CSS/JS.
+        $key = 'page.'.SiteCache::pageVersion().'.'.config('app.asset_version').'.'.md5($request->getRequestUri());
         if ($html = Cache::get($key)) {
             return response($html, 200, ['Content-Type' => 'text/html; charset=UTF-8', 'X-Page-Cache' => 'HIT'])
                 ->setPublic()->setMaxAge(0)->setSharedMaxAge((int) setting('page_cache_minutes', 60) * 60);

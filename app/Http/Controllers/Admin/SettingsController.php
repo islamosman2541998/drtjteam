@@ -113,8 +113,9 @@ class SettingsController extends Controller
             ]],
             'preloader' => ['icon' => 'bi-hourglass-split', 'groups' => [
                 'preloader' => [
-                    ['name' => 'preloader_enabled', 'type' => 'toggle', 'col' => 6],
-                    ['name' => 'preloader_max_seconds', 'type' => 'number', 'col' => 6, 'min' => 1, 'max' => 20, 'help' => __('admin.help.preloader_max')],
+                    ['name' => 'preloader_enabled', 'type' => 'toggle', 'col' => 4],
+                    ['name' => 'preloader_min_seconds', 'type' => 'number', 'col' => 4, 'min' => 0, 'max' => 10, 'help' => __('admin.help.preloader_min')],
+                    ['name' => 'preloader_max_seconds', 'type' => 'number', 'col' => 4, 'min' => 1, 'max' => 20, 'help' => __('admin.help.preloader_max')],
                     ['name' => 'preloader_logo', 'type' => 'image', 'col' => 6],
                     ['name' => 'preloader_text', 'type' => 'text', 'trans' => true, 'col' => 6],
                     ['name' => 'preloader_bg', 'type' => 'color', 'col' => 4],
