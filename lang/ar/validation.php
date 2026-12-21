@@ -1,0 +1,48 @@
+<?php
+
+return [
+    'accepted' => 'يجب قبول :attribute.',
+    'array' => 'يجب أن يكون :attribute قائمة.',
+    'boolean' => 'يجب أن تكون قيمة :attribute صحيحة أو خاطئة.',
+    'confirmed' => 'تأكيد :attribute غير متطابق.',
+    'current_password' => 'كلمة المرور غير صحيحة.',
+    'date' => ':attribute ليس تاريخاً صحيحاً.',
+    'email' => 'يجب أن يكون :attribute بريداً إلكترونياً صحيحاً.',
+    'exists' => 'القيمة المختارة في :attribute غير موجودة.',
+    'file' => 'يجب أن يكون :attribute ملفاً.',
+    'image' => 'يجب أن يكون :attribute صورة.',
+    'in' => 'القيمة المختارة في :attribute غير صحيحة.',
+    'integer' => 'يجب أن يكون :attribute رقماً صحيحاً.',
+    'max' => [
+        'file' => 'يجب ألا يتجاوز حجم :attribute :max كيلوبايت.',
+        'numeric' => 'يجب ألا تزيد قيمة :attribute عن :max.',
+        'string' => 'يجب ألا يزيد :attribute عن :max حرفاً.',
+        'array' => 'يجب ألا يحتوي :attribute على أكثر من :max عناصر.',
+    ],
+    'mimes' => 'يجب أن يكون :attribute ملفاً من نوع: :values.',
+    'mimetypes' => 'يجب أن يكون :attribute ملفاً من نوع: :values.',
+    'min' => [
+        'file' => 'يجب ألا يقل حجم :attribute عن :min كيلوبايت.',
+        'numeric' => 'يجب ألا تقل قيمة :attribute عن :min.',
+        'string' => 'يجب ألا يقل :attribute عن :min أحرف.',
+        'array' => 'يجب أن يحتوي :attribute على :min عناصر على الأقل.',
+    ],
+    'numeric' => 'يجب أن يكون :attribute رقماً.',
+    'regex' => 'صيغة :attribute غير صحيحة.',
+    'required' => 'حقل :attribute مطلوب.',
+    'required_with' => 'حقل :attribute مطلوب.',
+    'string' => 'يجب أن يكون :attribute نصاً.',
+    'unique' => 'قيمة :attribute مستخدمة من قبل.',
+    'url' => 'صيغة الرابط :attribute غير صحيحة.',
+    'password' => [
+        'letters' => 'يجب أن تحتوي :attribute على حرف واحد على الأقل.',
+        'mixed' => 'يجب أن تحتوي :attribute على حرف كبير وحرف صغير.',
+        'numbers' => 'يجب أن تحتوي :attribute على رقم واحد على الأقل.',
+        'symbols' => 'يجب أن تحتوي :attribute على رمز واحد على الأقل.',
+        'uncompromised' => 'كلمة المرور هذه ظهرت في تسريب بيانات، اختر كلمة أخرى.',
+    ],
+    'attributes' => [
+        'name' => 'الاسم', 'email' => 'البريد الإلكتروني', 'phone' => 'رقم الجوال', 'password' => 'كلمة المرور',
+        'title' => 'العنوان', 'slug' => 'الرابط', 'username' => 'اسم المستخدم', 'url' => 'الرابط', 'image' => 'الصورة',
+    ],
+];

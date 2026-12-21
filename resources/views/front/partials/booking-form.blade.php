@@ -1,0 +1,11 @@
+<form action="{{ lurl('booking', null, false) }}" method="post" class="wpcf7-form init" aria-label="{{ __('site.booking_form') }}" novalidate="novalidate" data-status="init" data-booking>
+  <div style="display: none;">
+    <input type="text" name="website" value="" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <input type="hidden" name="source_url" value="{{ url()->current() }}">
+  </div>
+  <span class="wpcf7-form-control-wrap" data-name="your-name"><input size="40" class="wpcf7-form-control wpcf7-text wpcf7-validates-as-required" aria-required="true" aria-invalid="false" placeholder="{{ __('site.name') }}" value="" type="text" name="name" required maxlength="120" /></span>
+  <span class="wpcf7-form-control-wrap" data-name="your-email"><input size="40" class="wpcf7-form-control wpcf7-text wpcf7-validates-as-required" aria-required="true" aria-invalid="false" placeholder="{{ __('site.email') }}" value="" type="email" inputmode="email" name="email" {{ setting('booking_email_required', true) ? 'required' : '' }} maxlength="150" /></span>
+  <span class="wpcf7-form-control-wrap" data-name="your-phone"><input size="40" class="wpcf7-form-control wpcf7-text wpcf7-validates-as-required" aria-required="true" aria-invalid="false" placeholder="{{ __('site.phone') }}" value="" type="tel" inputmode="tel" name="phone" required maxlength="30" /></span>
+  <span class="wpcf7-form-control-wrap" data-name="menu-980"><select class="wpcf7-form-control wpcf7-select wpcf7-validates-as-required" aria-required="true" aria-invalid="false" name="service_id" required><option value="">{{ __('site.choose_service') }}</option>@foreach (\App\Support\SiteData::services() as $service)<option value="{{ $service->id }}">{{ $service->name }}</option>@endforeach</select></span>
+  <span class="wpcf7-form-control-wrap" data-name="your-message"><textarea cols="40" rows="3" class="wpcf7-form-control wpcf7-textarea" aria-invalid="false" placeholder="{{ __('site.message') }}" name="message" maxlength="2000"></textarea></span>
+  <input class="wpcf7-form-control has-spinner wpcf7-submit" type="submit" value="{{ __('site.send') }}" /><span class="wpcf7-spinner"></span><div class="wpcf7-response-output" aria-hidden="true"></div></form>
