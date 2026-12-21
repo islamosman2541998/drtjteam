@@ -24,7 +24,7 @@
     var l = document.getElementById('pagePreloadLoading');
     if (!l) return;
     l.classList.add('dt-preloader--done');
-    setTimeout(function () { l.style.setProperty('display', 'none', 'important'); }, 1300);
+    setTimeout(function () { l.style.setProperty('display', 'none', 'important'); }, 900);
   }
   window.addEventListener('load', function () {
     setTimeout(hide, Math.max(0, minMs - (Date.now() - start)));

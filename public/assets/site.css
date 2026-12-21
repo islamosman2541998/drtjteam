@@ -8,8 +8,12 @@
     radial-gradient(circle at 50% 42%, color-mix(in srgb, var(--dt-pre-accent) 10%, transparent) 0, transparent 55%),
     var(--dt-pre-bg);
   opacity: 1; visibility: visible;
-  transition: opacity 1.2s ease, visibility 0s linear 1.2s;
+  /* The screen stays fully opaque while the spinner fades, so the page never shows behind the spinner */
+  transition: opacity .35s ease .45s, visibility 0s linear .8s;
 }
+#pagePreloadLoading .dt-preloader__inner, #pagePreloadLoading .dt-preloader__text { transition: opacity .4s ease, transform .4s ease; }
+#pagePreloadLoading.dt-preloader--done .dt-preloader__inner,
+#pagePreloadLoading.dt-preloader--done .dt-preloader__text { opacity: 0; transform: scale(.92); }
 /* Kept on screen until our own script says so (the theme would hide it right after page load) */
 #pagePreloadLoading.dt-preloader { display: flex !important; }
 #pagePreloadLoading.dt-preloader.dt-preloader--done { opacity: 0; visibility: hidden; }
