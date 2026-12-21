@@ -41,6 +41,8 @@ class HomeController extends FrontController
             'seo' => [
                 'title' => tsetting('seo_home_title') ?: tsetting('site_name'),
                 'raw_title' => true,
+                // Title shown when the site link is shared (WhatsApp, Facebook, X); the Google title stays seo_home_title.
+                'share_title' => tsetting('seo_share_title') ?: tsetting('site_name'),
                 'description' => tsetting('seo_home_description') ?: tsetting('seo_description'),
                 'keywords' => tsetting('seo_home_keywords'),
                 'image' => setting('seo_home_image') ?: setting('seo_og_image'),

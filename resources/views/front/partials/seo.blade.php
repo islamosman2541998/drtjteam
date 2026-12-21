@@ -4,6 +4,7 @@
   $pageTitle = trim(strip_tags($seo['title'] ?? ''));
   $fullTitle = $pageTitle === '' ? (tsetting('seo_home_title') ?: $siteName)
       : (!empty($seo['raw_title']) ? $pageTitle : str_replace(['%title%', '%site%'], [$pageTitle, $siteName], tsetting('seo_title_format', '%title% - %site%')));
+  $shareTitle = trim(strip_tags($seo['share_title'] ?? '')) ?: ($pageTitle ?: $fullTitle);
   $description = trim($seo['description'] ?? '') ?: tsetting('seo_description');
   $keywords = trim($seo['keywords'] ?? '') ?: tsetting('seo_keywords');
   $image = media($seo['image'] ?? null) ?: media(setting('seo_og_image'), 'assets/media/2022/08/image.png');
@@ -37,7 +38,7 @@
 <meta property="og:locale" content="{{ $ogLocale }}">
 <meta property="og:locale:alternate" content="{{ is_rtl() ? 'en_US' : 'ar_SA' }}">
 <meta property="og:type" content="{{ $seo['type'] ?? 'website' }}">
-<meta property="og:title" content="{{ $pageTitle ?: $fullTitle }}">
+<meta property="og:title" content="{{ $shareTitle }}">
 @if ($description)<meta property="og:description" content="{{ \Illuminate\Support\Str::limit($description, 300, '') }}">@endif
 
 <meta property="og:url" content="{{ $canonical }}">
@@ -62,7 +63,7 @@
 <meta name="twitter:card" content="summary_large_image">
 @if ($twitter)<meta name="twitter:site" content="{{ '@'.$twitter }}">@endif
 
-<meta name="twitter:title" content="{{ $pageTitle ?: $fullTitle }}">
+<meta name="twitter:title" content="{{ $shareTitle }}">
 @if ($description)<meta name="twitter:description" content="{{ \Illuminate\Support\Str::limit($description, 200, '') }}">@endif
 
 <meta name="twitter:image" content="{{ $image }}">

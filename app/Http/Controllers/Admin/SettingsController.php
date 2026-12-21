@@ -157,6 +157,7 @@ class SettingsController extends Controller
                     ['name' => 'google_preview', 'type' => 'google_preview', 'col' => 6],
                 ],
                 'social_share' => [
+                    ['name' => 'seo_share_title', 'type' => 'text', 'trans' => true, 'help' => __('admin.help.share_title')],
                     ['name' => 'seo_og_image', 'type' => 'image', 'col' => 6, 'help' => __('admin.help.og_image')],
                     ['name' => 'seo_twitter_handle', 'type' => 'text', 'col' => 3, 'dir' => 'ltr'],
                     ['name' => 'seo_facebook_app_id', 'type' => 'text', 'col' => 3, 'dir' => 'ltr'],

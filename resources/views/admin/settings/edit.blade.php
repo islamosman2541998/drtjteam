@@ -80,8 +80,8 @@
                         <img src="{{ media($values['seo_home_image'] ?? null, $values['seo_og_image'] ?? 'assets/media/2022/08/image.png') }}" alt="" class="w-100" style="aspect-ratio:1.91/1;object-fit:cover">
                         <div class="p-2 bg-light">
                           <div class="small text-muted text-uppercase" dir="ltr">{{ parse_url(url('/'), PHP_URL_HOST) }}</div>
-                          <div class="fw-semibold">{{ $values['seo_home_title']['ar'] ?? '' }}</div>
-                          <div class="small text-muted">{{ \Illuminate\Support\Str::limit($values['seo_description']['ar'] ?? '', 110) }}</div>
+                          <div class="fw-semibold">{{ ($values['seo_share_title']['ar'] ?? '') ?: ($values['site_name']['ar'] ?? '') }}</div>
+                          <div class="small text-muted">{{ \Illuminate\Support\Str::limit(($values['seo_home_description']['ar'] ?? '') ?: ($values['seo_description']['ar'] ?? ''), 110) }}</div>
                         </div>
                       </div>
                       @break

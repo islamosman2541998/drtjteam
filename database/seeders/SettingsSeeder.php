@@ -104,6 +104,7 @@ class SettingsSeeder extends Seeder
             // SEO
             'seo_indexing' => true,
             'seo_title_format' => $t('%title% - %site%', '%title% - %site%'),
+            'seo_share_title' => $t('دكتور طارق جابر / Dr Tariq jaber', 'Dr Tariq Jaber'),
             'seo_home_title' => $t('د. طارق جابر | استشاري جراحة السمنة والمناظير والفتق في جدة', 'Dr Tariq Jaber | Bariatric, Laparoscopic & Hernia Surgeon in Jeddah'),
             'seo_description' => $t('د. طارق جابر استشاري الجراحة العامة جراحات السمنة و المناظير خبير جراحات الفتق و ترميم و رئيس نادي جدة لجراحة الفتق', 'Dr Tariq Jaber, consultant general surgeon in bariatric and laparoscopic surgery, hernia and abdominal wall reconstruction expert and president of the Jeddah Hernia Club.'),
             'seo_home_description' => $t('', ''),
