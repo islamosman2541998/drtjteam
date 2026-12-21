@@ -118,8 +118,14 @@ tr.drop-target td { border-top: 2px solid var(--dt-green); }
 .login-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 1.5rem; }
 .login-card { width: 100%; max-width: 420px; background: rgba(255,255,255,.97); border-radius: 18px; padding: 2.2rem 2rem; box-shadow: 0 25px 60px rgba(0,0,0,.35); border-top: 5px solid var(--login-color); }
 .login-logo { max-height: 70px; max-width: 220px; }
-.btn-login { background: var(--login-color); border-color: var(--login-color); color: #fff; }
-.btn-login:hover { filter: brightness(.92); color: #fff; }
+.btn-login {
+  --bs-btn-color: #fff; --bs-btn-bg: var(--login-color); --bs-btn-border-color: var(--login-color);
+  --bs-btn-hover-color: #fff; --bs-btn-hover-bg: var(--login-color); --bs-btn-hover-border-color: var(--login-color);
+  --bs-btn-active-color: #fff; --bs-btn-active-bg: var(--login-color); --bs-btn-active-border-color: var(--login-color);
+  --bs-btn-disabled-color: #fff; --bs-btn-disabled-bg: var(--login-color); --bs-btn-disabled-border-color: var(--login-color);
+  --bs-btn-focus-shadow-rgb: 26, 164, 57;
+}
+.btn-login:hover, .btn-login:focus-visible, .btn-login:active { filter: brightness(.9); }
 .login-card .form-control:focus { border-color: var(--login-color); box-shadow: 0 0 0 .2rem color-mix(in srgb, var(--login-color) 20%, transparent); }
 
 /* Toastr follows the dashboard direction */
