@@ -94,13 +94,9 @@ if (! function_exists('month_name')) {
 }
 
 if (! function_exists('tracking_active')) {
-    /**
-     * Ads/analytics code runs on the live site only, so visits to a local or test copy
-     * are not counted in the real Google Analytics / pixels (unless explicitly allowed).
-     */
+    /** Ads/analytics code runs whenever the main switch in Settings → Ads & tracking is on. */
     function tracking_active(): bool
     {
-        return (bool) setting('tracking_enabled', true)
-            && (app()->environment('production') || (bool) setting('tracking_in_dev', false));
+        return (bool) setting('tracking_enabled', true);
     }
 }

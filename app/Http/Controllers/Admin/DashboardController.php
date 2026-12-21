@@ -43,7 +43,9 @@ class DashboardController extends Controller
             'label' => __("admin.statuses.$s"), 'value' => (int) ($byStatus[$s] ?? 0), 'color' => (new Appointment(['status' => $s]))->statusColor(),
         ])->values();
 
-        $sources = Appointment::query()->selectRaw("COALESCE(NULLIF(utm_source, ''), ?) as s, COUNT(*) as c", [__('admin.direct')])
+        $sources = Appointment::query()
+            ->selectRaw("CASE WHEN COALESCE(utm_source, '') <> '' THEN utm_source WHEN COALESCE(source_url, '') <> '' OR ip IS NOT NULL THEN ? ELSE ? END as s, COUNT(*) as c",
+                [__('admin.source_website'), __('admin.source_dashboard')])
             ->groupBy('s')->orderByDesc('c')->limit(6)->pluck('c', 's');
 
         return view('admin.dashboard', [

@@ -118,7 +118,7 @@ class SettingsSeeder extends Seeder
             'robots_extra' => '',
 
             // Ads and tracking (all off until an ID is entered)
-            'tracking_enabled' => true, 'tracking_in_dev' => false,
+            'tracking_enabled' => true,
             'ga4_enabled' => true, 'ga4_id' => 'G-BZ12W73D5K',
             'gtm_enabled' => false, 'gtm_id' => '',
             'gads_enabled' => false, 'gads_id' => '', 'gads_label' => '',

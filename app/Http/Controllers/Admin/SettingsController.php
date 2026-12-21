@@ -182,7 +182,6 @@ class SettingsController extends Controller
             'tracking' => ['icon' => 'bi-megaphone', 'groups' => [
                 'tracking_general' => [
                     ['name' => 'tracking_enabled', 'type' => 'toggle', 'help' => __('admin.help.tracking_enabled')],
-                    ['name' => 'tracking_in_dev', 'type' => 'toggle', 'help' => __('admin.help.tracking_in_dev')],
                     ['name' => 'tracking_events', 'type' => 'tracking_events'],
                 ],
                 'google' => [

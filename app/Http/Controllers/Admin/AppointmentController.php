@@ -35,7 +35,7 @@ class AppointmentController extends CrudController
             ['key' => 'service', 'label' => __('admin.f.service'), 'value' => fn ($a) => $a->service?->name ?? $a->service_name],
             ['key' => 'message', 'label' => __('admin.f.message'), 'limit' => 60],
             ['key' => 'status', 'label' => __('admin.f.status'), 'type' => 'status', 'options' => $this->statuses(), 'sortable' => true],
-            ['key' => 'utm_source', 'label' => __('admin.f.source'), 'value' => fn ($a) => $a->utm_source ?: '—'],
+            ['key' => 'utm_source', 'label' => __('admin.f.source'), 'value' => fn ($a) => $a->sourceLabel()],
             ['key' => 'created_at', 'label' => __('admin.f.created_at'), 'type' => 'datetime', 'sortable' => true],
         ];
     }
@@ -57,7 +57,14 @@ class AppointmentController extends CrudController
         return [
             ['name' => 'status', 'label' => __('admin.f.status'), 'options' => $this->statuses()],
             ['name' => 'service_id', 'label' => __('admin.f.service'), 'options' => Service::query()->ordered()->get()->pluck('name', 'id')->all()],
-            ['name' => 'utm_source', 'label' => __('admin.f.source'), 'options' => Appointment::query()->whereNotNull('utm_source')->distinct()->pluck('utm_source', 'utm_source')->all()],
+            ['name' => 'utm_source', 'label' => __('admin.f.source'),
+                'options' => ['@website' => __('admin.source_website'), '@dashboard' => __('admin.source_dashboard')]
+                    + Appointment::query()->whereNotNull('utm_source')->where('utm_source', '!=', '')->distinct()->pluck('utm_source', 'utm_source')->all(),
+                'apply' => fn ($query, $value) => match ($value) {
+                    '@website' => $query->withoutCampaign(true),
+                    '@dashboard' => $query->withoutCampaign(false),
+                    default => $query->where('utm_source', $value),
+                }],
             ['name' => 'created_at', 'type' => 'date_range', 'label' => __('admin.f.created_at')],
         ];
     }
