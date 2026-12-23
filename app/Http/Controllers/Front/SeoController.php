@@ -63,7 +63,7 @@ class SeoController extends Controller
         return $this->cached('sitemap-'.$type, function () use ($type) {
             $entries = [];
             if ($type === 'pages') {
-                $entries[] = ['path' => '', 'date' => Page::max('updated_at'), 'priority' => '1.0', 'freq' => 'weekly', 'image' => setting('seo_og_image')];
+                $entries[] = ['path' => '', 'date' => Page::max('updated_at'), 'priority' => '1.0', 'freq' => 'weekly', 'image' => \App\Support\Seo::shareImage()];
                 foreach (Page::active()->where('noindex', false)->where('show_in_sitemap', true)->get() as $page) {
                     $entries[] = ['path' => $page->slug, 'date' => $page->updated_at, 'priority' => '0.8', 'freq' => 'monthly', 'image' => $page->og_image ?: $page->banner_image];
                 }

@@ -45,7 +45,7 @@ class HomeController extends FrontController
                 'share_title' => tsetting('seo_share_title') ?: tsetting('site_name'),
                 'description' => tsetting('seo_home_description') ?: tsetting('seo_description'),
                 'keywords' => tsetting('seo_home_keywords'),
-                'image' => setting('seo_home_image') ?: setting('seo_og_image'),
+                'image' => setting('seo_home_image') ?: \App\Support\Seo::shareImage(),
                 'schema_type' => 'WebPage',
             ],
         ]);

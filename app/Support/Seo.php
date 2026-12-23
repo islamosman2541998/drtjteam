@@ -7,6 +7,20 @@ use Illuminate\Support\Facades\Cache;
 class Seo
 {
     /** [width, height] of a local image, cached. */
+    /** Wide (1200x630) picture with the doctor's photo, shown when a page link is shared. */
+    public const SHARE_IMAGE = 'assets/media/share/dr-tariq-jaber.jpg';
+
+    /**
+     * The site-wide share picture: the one chosen in the dashboard, or the wide default.
+     * The old small portrait (the WordPress default) counts as "not chosen", since apps show it badly or not at all.
+     */
+    public static function shareImage(?string $path = null): string
+    {
+        $path = trim((string) ($path ?? Settings::get('seo_og_image')));
+
+        return ($path === '' || $path === 'assets/media/2022/08/image.png') ? self::SHARE_IMAGE : $path;
+    }
+
     public static function imageSize(?string $path): ?array
     {
         if (! $path || preg_match('#^(https?:)?//#', $path)) {

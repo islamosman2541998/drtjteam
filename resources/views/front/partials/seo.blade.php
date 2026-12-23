@@ -7,7 +7,8 @@
   $shareTitle = trim(strip_tags($seo['share_title'] ?? '')) ?: ($pageTitle ?: $fullTitle);
   $description = trim($seo['description'] ?? '') ?: tsetting('seo_description');
   $keywords = trim($seo['keywords'] ?? '') ?: tsetting('seo_keywords');
-  $image = media($seo['image'] ?? null) ?: media(setting('seo_og_image'), 'assets/media/2022/08/image.png');
+  $imagePath = !empty($seo['image']) ? $seo['image'] : \App\Support\Seo::shareImage();
+  $image = media($imagePath);
   $canonical = $seo['canonical'] ?? rtrim(url()->current(), '/').'/';
   $noindex = !empty($seo['noindex']) || !setting('seo_indexing', true);
   $path = trim(preg_replace('#^en(/|$)#', '', rawurldecode(request()->path())), '/');
@@ -45,7 +46,7 @@
 <meta property="og:image" content="{{ $image }}">
 <meta property="og:image:secure_url" content="{{ str_replace('http://', 'https://', $image) }}">
 <meta property="og:image:alt" content="{{ $pageTitle ?: $siteName }}">
-@if ($size = \App\Support\Seo::imageSize($seo['image'] ?? setting('seo_og_image', 'assets/media/2022/08/image.png')))
+@if ($size = \App\Support\Seo::imageSize($imagePath))
 <meta property="og:image:width" content="{{ $size[0] }}">
 <meta property="og:image:height" content="{{ $size[1] }}">
 @endif

@@ -77,7 +77,7 @@
                     @case('share_preview')
                       <label class="form-label fw-semibold">{{ __('admin.share_preview') }}</label>
                       <div class="share-preview border rounded overflow-hidden" style="max-width:520px">
-                        <img src="{{ media($values['seo_home_image'] ?? null, $values['seo_og_image'] ?? 'assets/media/2022/08/image.png') }}" alt="" class="w-100" style="aspect-ratio:1.91/1;object-fit:cover">
+                        <img src="{{ media($values['seo_home_image'] ?? null, \App\Support\Seo::shareImage($values['seo_og_image'] ?? null)) }}" alt="" class="w-100" style="aspect-ratio:1.91/1;object-fit:cover">
                         <div class="p-2 bg-light">
                           <div class="small text-muted text-uppercase" dir="ltr">{{ parse_url(url('/'), PHP_URL_HOST) }}</div>
                           <div class="fw-semibold">{{ ($values['seo_share_title']['ar'] ?? '') ?: ($values['site_name']['ar'] ?? '') }}</div>

@@ -109,7 +109,7 @@ class SettingsSeeder extends Seeder
             'seo_description' => $t('د. طارق جابر استشاري الجراحة العامة جراحات السمنة و المناظير خبير جراحات الفتق و ترميم و رئيس نادي جدة لجراحة الفتق', 'Dr Tariq Jaber, consultant general surgeon in bariatric and laparoscopic surgery, hernia and abdominal wall reconstruction expert and president of the Jeddah Hernia Club.'),
             'seo_home_description' => $t('', ''),
             'seo_keywords' => $t('د. طارق جابر, جراحة السمنة, جراحة المناظير, جراحة الفتق, ترميم جدار البطن, تكميم المعدة, جدة', 'Dr Tariq Jaber, bariatric surgery, laparoscopic surgery, hernia surgery, abdominal wall reconstruction, sleeve gastrectomy, Jeddah'),
-            'seo_og_image' => 'assets/media/2022/08/image.png',
+            'seo_og_image' => 'assets/media/share/dr-tariq-jaber.jpg',
             'seo_twitter_handle' => '@drtjteam',
             'seo_facebook_app_id' => '',
             'schema_type' => 'Physician',
