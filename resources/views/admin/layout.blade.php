@@ -48,8 +48,7 @@
 
 <aside class="admin-sidebar" id="adminSidebar">
   <a href="{{ route('admin.dashboard') }}" class="sidebar-brand">
-    <img src="{{ media(setting('logo'), 'assets/media/2022/08/logo.png') }}" alt="">
-    <span>{{ tsetting('site_short_name', 'Dr Tariq Jaber') }}</span>
+    <img src="{{ media(setting('logo'), 'assets/media/2022/08/logo.png') }}" alt="{{ tsetting('site_short_name', 'Dr Tariq Jaber') }}">
   </a>
   <nav class="sidebar-nav">
     @foreach ($nav as $group)

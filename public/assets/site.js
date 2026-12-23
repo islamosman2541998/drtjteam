@@ -131,6 +131,46 @@
     }
   });
 
+  // Scrolls to a section, stopping below the sticky header so its title is not hidden under it.
+  const scrollToSection = (target, smooth) => {
+    const header = document.querySelector('.aux-elementor-header');
+    const top = target.getBoundingClientRect().top + window.scrollY - (header ? header.offsetHeight : 0) - 12;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: Math.max(0, top), behavior: smooth && !reduce ? 'smooth' : 'auto' });
+  };
+  const sectionFor = hash => {
+    if (!hash || hash.length < 2) return null;
+    try {
+      const el = document.getElementById(decodeURIComponent(hash.slice(1)));
+      return el && el.matches('section') ? el : null;
+    } catch (err) {
+      return null;
+    }
+  };
+
+  // A link to a section that is on this page (e.g. the menu's "Book an appointment" -> /contact-us/#booking
+  // while on the home page) scrolls down to it here instead of opening another page.
+  document.addEventListener('click', e => {
+    const link = e.target.closest && e.target.closest('a[href*="#"]');
+    if (!link || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || link.target === '_blank') return;
+    const url = new URL(link.href, location.href);
+    const target = sectionFor(url.hash);
+    if (!target) return;
+    e.preventDefault();
+    // Close the mobile menu if the link was in it.
+    const menu = link.closest('.aux-fs-popup, .aux-offcanvas-menu');
+    const close = menu && menu.querySelector('.aux-panel-close, .aux-close');
+    if (close) close.click();
+    scrollToSection(target, true);
+    if (history.replaceState) history.replaceState(null, '', url.hash);
+  });
+
+  // Arriving from another page with #booking: once the page has its final height, place the section below the header.
+  window.addEventListener('load', () => {
+    const target = sectionFor(location.hash);
+    if (target) setTimeout(() => scrollToSection(target, false), 60);
+  });
+
   // A file opened directly cannot start the PDF worker in most browsers.
   const book = document.getElementById('df_438');
   if (book && location.protocol === 'file:') {

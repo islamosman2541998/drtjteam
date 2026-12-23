@@ -14,7 +14,7 @@
                   {!! $news->content !!}
                 @else
                   <div class="dt-news-body">
-                    @if ($news->image)<p><img src="{{ media($news->image) }}" alt="{{ $news->title }}" loading="lazy" decoding="async"></p>@endif
+                    @if ($news->image)<p><img src="{{ media_img($news->image) }}" alt="{{ $news->title }}" loading="lazy" decoding="async"></p>@endif
                     {!! $news->content !!}
                   </div>
                 @endif

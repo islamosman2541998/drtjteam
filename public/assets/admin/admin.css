@@ -22,9 +22,9 @@ a { color: #0f7a2b; }
   background: linear-gradient(180deg, var(--dt-dark), #0f2129); color: #cfe0e6; overflow-y: auto;
   transition: transform .25s ease;
 }
-.sidebar-brand { display: flex; align-items: center; gap: .6rem; padding: 1.1rem 1.2rem; color: #fff; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,.08); }
-.sidebar-brand img { height: 38px; width: auto; background: #fff; border-radius: 8px; padding: 3px 6px; }
-.sidebar-brand span { font-weight: 700; font-size: 15px; }
+.sidebar-brand { display: block; padding: 1rem 1.1rem; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,.08); }
+/* Logo only, across the full sidebar width on a white plate */
+.sidebar-brand img { display: block; width: 100%; height: auto; max-height: 72px; object-fit: contain; background: #fff; border-radius: 10px; padding: 8px 12px; }
 .sidebar-nav { padding: .6rem .6rem 2rem; }
 .sidebar-nav .nav-header { font-size: 11px; letter-spacing: .5px; text-transform: uppercase; color: #7fa2ad; padding: 1rem .8rem .35rem; }
 .sidebar-nav .nav-link { display: flex; align-items: center; gap: .7rem; color: #d7e6eb; padding: .55rem .8rem; border-radius: 10px; font-size: 14.5px; }

@@ -10,7 +10,7 @@
           <article class="{{ $post->cssClasses() }}" >
             @if ($post->featured_image)
             <div class="entry-media">
-              <div class="aux-media-frame aux-media-image aux-image-mask"><a href="{{ $post->url() }}"><img src="{{ media($post->featured_image) }}" alt="{{ $post->title }}" loading="lazy" decoding="async"/></a></div>
+              <div class="aux-media-frame aux-media-image aux-image-mask"><a href="{{ $post->url() }}"><img src="{{ media_img($post->featured_image) }}" alt="{{ $post->title }}" loading="lazy" decoding="async"/></a></div>
             </div>
             @endif
             <div class="entry-main">

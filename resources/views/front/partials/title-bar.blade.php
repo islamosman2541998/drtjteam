@@ -1,9 +1,11 @@
 {{-- Page title with breadcrumbs. $title, $crumbs = [[label, url|null], ...], $banner (null = archive style) --}}
 @php($sep = is_rtl() ? 'auxicon2-arrow-chevron-thin-left' : 'auxicon2-arrow-chevron-thin-right')
 @if (!empty($banner))
+@php($bannerUrl = media_img($banner))
+@php($bannerSize = \App\Support\Seo::imageSize($bannerUrl))
 <header id="site-title" class="page-title-section">
   <div class="page-header aux-wrapper aux-auto-height aux-boxed-container {{ is_rtl() ? 'aux-right' : 'aux-left' }} aux-middle aux-light aux-arrow-none" style="display:block; "   >
-    <div class="aux-meida-bg-holder aux-video-box aux-parallax" data-fill="fill" data-parallax-depth="0.5" data-parallax-origin="top" style="background-image: url({{ media($banner) }}); " ><img src="{{ media($banner) }}" alt="" />
+    <div class="aux-meida-bg-holder aux-video-box aux-parallax" data-fill="fill" data-parallax-depth="0.5" data-parallax-origin="top" style="background-image: url({{ $bannerUrl }}); " ><img src="{{ $bannerUrl }}" alt="" @if ($bannerSize) width="{{ $bannerSize[0] }}" height="{{ $bannerSize[1] }}" @endif fetchpriority="high" />
     </div>
     <div class="aux-container" >
       <p class="aux-breadcrumbs"><span class="aux-breadcrumb-sep breadcrumb-icon {{ $sep }}"></span><span><a href="{{ lurl() }}" title="{{ __('site.home') }}">{{ __('site.home') }}</a></span>@foreach ($crumbs as [$label, $link])<span class="aux-breadcrumb-sep breadcrumb-icon {{ $sep }}"></span><span>@if ($link && !$loop->last)<a href="{{ $link }}">{{ $label }}</a>@else{{ \Illuminate\Support\Str::words($label, 5, ' ...') }}@endif</span>@endforeach</p>

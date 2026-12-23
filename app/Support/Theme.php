@@ -17,14 +17,20 @@ class Theme
         return static::$styles[$name] ??= json_decode(file_get_contents(resource_path("data/{$name}.json")), true);
     }
 
-    /** <link> tags of a page style set, adjusted to the language direction. */
-    public static function styles(?string $key): string
+    /**
+     * <link> tags of a page style set, adjusted to the language direction.
+     * The flipbook styles are only sent to the page that shows the book, and a file is never linked twice.
+     */
+    public static function styles(?string $key, bool $book = true): string
     {
         $all = static::data('styles');
-        $links = $all[$key] ?? $all['article'];
+        $links = array_unique($all[$key] ?? $all['article']);
         $base = rtrim(url('/'), '/');
         $html = [];
         foreach ($links as $link) {
+            if (! $book && str_contains($link, 'vendor/flipbook/')) {
+                continue;
+            }
             if (! is_rtl()) {
                 if (str_contains($link, 'contact-form-7-rtl-css')) {
                     continue;

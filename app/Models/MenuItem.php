@@ -23,14 +23,22 @@ class MenuItem extends Model
         return $this->belongsTo(Page::class);
     }
 
+    /**
+     * The link of the item. A page plus a link that starts with # opens that part of the page
+     * (page contact-us + "#booking" = /contact-us/#booking); a link like about-us#team works too.
+     */
     public function href(): string
     {
+        $url = trim((string) $this->url);
         if ($this->page) {
-            return $this->page->url();
+            return $this->page->url().(str_starts_with($url, '#') && strlen($url) > 1 ? $url : '');
         }
-        $url = (string) $this->url;
+        if (preg_match('#^(https?:|mailto:|tel:|\#)#', $url)) {
+            return $url;
+        }
+        [$path, $fragment] = array_pad(explode('#', $url, 2), 2, '');
 
-        return preg_match('#^(https?:|mailto:|tel:|\#)#', $url) ? $url : lurl(ltrim($url, '/'));
+        return lurl(ltrim($path, '/')).($fragment !== '' ? '#'.$fragment : '');
     }
 
     /** Current-page highlighting, same classes as WordPress. */

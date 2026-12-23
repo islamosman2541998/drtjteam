@@ -20,7 +20,7 @@
 <section class="widget-container aux-widget-recent-posts aux-parent-{{ $parent }}"><div data-element-id="{{ $parent }}" class="aux-match-height aux-row aux-de-col{{ $cols }} aux-tb-col{{ $cols }} aux-mb-col1 aux-total-{{ $posts->count() }} aux-ajax-view  ">@foreach ($posts as $post)@php($pid = $post->wp_id ?: $post->id)<div class="aux-col post-{{ $pid }}">
 <article class="post column-entry post-{{ $pid }} type-post status-publish format-standard hentry {{ $post->categories->map(fn ($c) => 'category-'.$c->slug)->implode(' ') }}">
 @if ($post->featured_image)
-<div class="entry-media"><div class="aux-media-frame aux-media-image aux-image-mask"><a href="{{ $post->url() }}">@php($size = \App\Support\Seo::imageSize($post->featured_image))<img loading="lazy" decoding="async" @if ($size) width="{{ $size[0] }}" height="{{ $size[1] }}" @endif src="{{ media($post->featured_image) }}" alt="{{ $post->title }}"/></a></div></div>
+<div class="entry-media"><div class="aux-media-frame aux-media-image aux-image-mask"><a href="{{ $post->url() }}">@php($size = \App\Support\Seo::imageSize($post->featured_image))<img loading="lazy" decoding="async" @if ($size) width="{{ $size[0] }}" height="{{ $size[1] }}" @endif src="{{ media_img($post->featured_image) }}" alt="{{ $post->title }}"/></a></div></div>
 @endif
 <div class="entry-main">
 <header class="entry-header">

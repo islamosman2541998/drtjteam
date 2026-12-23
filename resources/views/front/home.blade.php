@@ -1,7 +1,8 @@
 @extends('front.layout')
 @section('main')
-@php($bg = fn ($key, $selector) => ($img = setting($key)) ? $selector.'{background-image:url("'.media($img).'")}' : '')
-<style>{!! $bg('home_hero_bg', '.elementor-19 .elementor-element.elementor-element-b5f13ae') !!}{!! $bg('home_treatments_bg', '.elementor-19 .elementor-element.elementor-element-98beda3') !!}{!! $bg('booking_bg', '.elementor-element.elementor-element-f7aa522,.elementor-element.elementor-element-d4f1e5f') !!}</style>
+{{-- Pictures chosen in the dashboard, with the same selectors as the theme CSS so they always win over the default picture --}}
+@php($bg = fn ($key, $selector) => ($img = setting($key)) ? collect(explode(',', $selector))->map(fn ($s) => trim($s).':not(.elementor-motion-effects-element-type-background),'.trim($s).' > .elementor-motion-effects-container > .elementor-motion-effects-layer')->implode(',').'{background-image:url("'.media_img($img).'")}' : '')
+<style>{!! $bg('home_hero_bg', '.elementor-19 .elementor-element.elementor-element-b5f13ae') !!}{!! $bg('home_treatments_bg', '.elementor-19 .elementor-element.elementor-element-98beda3') !!}{!! $bg('booking_bg', '.elementor-19 .elementor-element.elementor-element-f7aa522,.elementor-21 .elementor-element.elementor-element-d4f1e5f') !!}</style>
 <main id="main" class="aux-main aux-territory  aux-single aux-page aux-full-container no-sidebar aux-sidebar-style-border aux-user-entry" >
   <div class="aux-wrapper">
     <div class="aux-container aux-fold">

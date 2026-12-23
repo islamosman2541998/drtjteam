@@ -76,6 +76,7 @@ class SettingsController extends Controller
                 'hero' => [
                     ['name' => 'home_hero_title', 'type' => 'text', 'trans' => true],
                     ['name' => 'home_hero_subtitle', 'type' => 'textarea', 'trans' => true, 'rows' => 2],
+                    ['name' => 'home_hero_bg', 'type' => 'image', 'col' => 6, 'help' => __('admin.help.home_hero_bg')],
                 ],
                 'doctor' => [
                     ['name' => 'doctor_name', 'type' => 'text', 'trans' => true],

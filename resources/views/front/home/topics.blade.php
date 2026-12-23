@@ -9,7 +9,7 @@
 </div>
 </div>
 </div>
-<div class="elementor-element elementor-element-b5c85f9 elementor-invisible elementor-widget elementor-widget-aux_modern_heading" data-id="b5c85f9" data-element_type="widget" data-settings="{&quot;_animation&quot;:&quot;fadeInUp&quot;,&quot;_animation_delay&quot;:500}" data-widget_type="aux_modern_heading.default">
+<div class="elementor-element dt-section-heading elementor-element-b5c85f9 elementor-invisible elementor-widget elementor-widget-aux_modern_heading" data-id="b5c85f9" data-element_type="widget" data-settings="{&quot;_animation&quot;:&quot;fadeInUp&quot;,&quot;_animation_delay&quot;:500}" data-widget_type="aux_modern_heading.default">
 <div class="elementor-widget-container">
 <section class="aux-widget-modern-heading">
 <div class="aux-widget-inner"><h4 class="aux-modern-heading-primary">{{ tsetting('home_topics_title', 'مواضيع الطبية') }} </h4><div class="aux-modern-heading-divider"></div></div>

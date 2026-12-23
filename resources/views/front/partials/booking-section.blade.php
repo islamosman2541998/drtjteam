@@ -10,7 +10,7 @@
 @php($hotlineBlock = function () use ($hotlines, $ids, $anim) {
   return view('front.partials.booking-hotline', compact('hotlines', 'ids', 'anim'))->render();
 })
-<section class="elementor-section elementor-top-section elementor-element elementor-element-{{ $ids['section'] }} elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="{{ $ids['section'] }}" data-element_type="section" data-settings="{&quot;background_background&quot;:&quot;classic&quot;,&quot;shape_divider_top&quot;:&quot;triangle-asymmetrical&quot;}">
+<section id="booking" class="elementor-section elementor-top-section elementor-element elementor-element-{{ $ids['section'] }} elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="{{ $ids['section'] }}" data-element_type="section" data-settings="{&quot;background_background&quot;:&quot;classic&quot;,&quot;shape_divider_top&quot;:&quot;triangle-asymmetrical&quot;}">
 <div class="elementor-background-overlay"></div>
 <div class="elementor-shape elementor-shape-top" data-negative="false">
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100" preserveAspectRatio="none">
@@ -20,7 +20,7 @@
 <div class="aux-parallax-section elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-{{ $ids['column'] }}" data-id="{{ $ids['column'] }}" data-element_type="column">
 <div class="elementor-widget-wrap elementor-element-populated">
 @foreach ([['h1', 'booking_title', 'حجز موعد', 'fadeInUp', 500, true], ['h2', 'booking_subtitle', 'حياة جديدة مع دكتور طارق جابر', 'fadeInDown', 1500, false], ['h3', 'booking_team_text', 'للتواصل مع الفريق', 'fadeInDown', 1500, false]] as [$key, $setting, $default, $type, $delay, $divider])
-<div class="elementor-element elementor-element-{{ $ids[$key] }} elementor-invisible elementor-widget elementor-widget-aux_modern_heading" data-id="{{ $ids[$key] }}" data-element_type="widget" {!! $anim($type, $delay) !!} data-widget_type="aux_modern_heading.default">
+<div class="elementor-element{{ $divider ? ' dt-section-heading' : '' }} elementor-element-{{ $ids[$key] }} elementor-invisible elementor-widget elementor-widget-aux_modern_heading" data-id="{{ $ids[$key] }}" data-element_type="widget" {!! $anim($type, $delay) !!} data-widget_type="aux_modern_heading.default">
 <div class="elementor-widget-container">
 <section class="aux-widget-modern-heading">
 <div class="aux-widget-inner"><h4 class="aux-modern-heading-primary">{{ tsetting($setting, $default) }} </h4>@if ($divider)<div class="aux-modern-heading-divider"></div>@endif</div>
@@ -29,7 +29,7 @@
 @endforeach
 <section class="elementor-section elementor-inner-section elementor-element elementor-element-{{ $ids['inner'] }} elementor-section-content-middle elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="{{ $ids['inner'] }}" data-element_type="section">
 <div class="elementor-container elementor-column-gap-default">
-<div class="aux-parallax-section elementor-column elementor-col-{{ $colClass }} elementor-inner-column elementor-element elementor-element-{{ $ids['col1'] }}" data-id="{{ $ids['col1'] }}" data-element_type="column">
+<div class="aux-parallax-section dt-card-form elementor-column elementor-col-{{ $colClass }} elementor-inner-column elementor-element elementor-element-{{ $ids['col1'] }}" data-id="{{ $ids['col1'] }}" data-element_type="column">
 <div class="elementor-widget-wrap elementor-element-populated">
 @if (setting('booking_form_enabled', true))
 <div class="elementor-element elementor-element-{{ $ids['form'] }} elementor-invisible elementor-widget elementor-widget-aux_contact_form" data-id="{{ $ids['form'] }}" data-element_type="widget" {!! $anim('bounceIn', 900) !!} data-widget_type="aux_contact_form.default">
@@ -70,7 +70,7 @@
 </div>
 @foreach ($hospitals as $i => $clinic)
 @php($c = $ids['clinics'][min($i, count($ids['clinics']) - 1)])
-<div class="aux-parallax-section elementor-column elementor-col-{{ $colClass }} elementor-inner-column elementor-element elementor-element-{{ $c[0] }}" data-id="{{ $c[0] }}" data-element_type="column">
+<div class="aux-parallax-section dt-card-clinic elementor-column elementor-col-{{ $colClass }} elementor-inner-column elementor-element elementor-element-{{ $c[0] }}" data-id="{{ $c[0] }}" data-element_type="column">
 <div class="elementor-widget-wrap elementor-element-populated">
 <div class="elementor-element elementor-element-{{ $c[1] }} elementor-invisible elementor-widget elementor-widget-aux_modern_heading" data-id="{{ $c[1] }}" data-element_type="widget" {!! $anim('fadeInDown', 1500) !!} data-widget_type="aux_modern_heading.default">
 <div class="elementor-widget-container">

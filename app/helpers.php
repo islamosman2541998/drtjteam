@@ -30,6 +30,25 @@ if (! function_exists('media')) {
     }
 }
 
+if (! function_exists('media_img')) {
+    /**
+     * Like media(), for images shown on the page: uses the lighter .webp copy made by
+     * `php artisan assets:optimize` when one exists next to a local PNG/JPEG.
+     */
+    function media_img(?string $path, ?string $fallback = null): ?string
+    {
+        $path = $path ?: $fallback;
+        if ($path && ! preg_match('#^(https?:)?//#', $path) && preg_match('/\.(png|jpe?g)$/i', $path)) {
+            $webp = preg_replace('/\.(png|jpe?g)$/i', '.webp', ltrim($path, '/'));
+            if (is_file(public_path($webp))) {
+                $path = $webp;
+            }
+        }
+
+        return media($path);
+    }
+}
+
 if (! function_exists('lurl')) {
     /**
      * Site URL in the current language: Arabic at the root, English under /en.

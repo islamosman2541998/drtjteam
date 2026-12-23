@@ -14,6 +14,8 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         // https + no www + trailing slash, in one 301, like the old WordPress site.
         $middleware->web(prepend: [\App\Http\Middleware\TrustConfiguredProxies::class, \App\Http\Middleware\CanonicalUrl::class]);
+        // Public pages are sent gzipped (the hosting does not compress them).
+        $middleware->web(append: [\App\Http\Middleware\CompressResponse::class]);
         $middleware->alias([
             'locale' => \App\Http\Middleware\SetLocale::class,
             'page.cache' => \App\Http\Middleware\PageCache::class,

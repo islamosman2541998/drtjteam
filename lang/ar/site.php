@@ -1,6 +1,10 @@
 <?php
 
 return [
+    'footer_links' => 'روابط سريعة',
+    'footer_location' => 'موقعنا',
+    'story_eyebrow' => 'حكاية ملهمة',
+    'story_read' => 'اقرأ القصة كاملة',
     'home' => 'الرئيسية',
     'loading' => 'جاري التحميل',
     'more' => 'للمزيد',

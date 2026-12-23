@@ -1,4 +1,4 @@
-@php($doctorImage = media(setting('doctor_image'), 'assets/media/2022/08/image.png'))
+@php($doctorImage = media_img(setting('doctor_image'), 'assets/media/2022/08/image.png'))
 <section class="elementor-section elementor-top-section elementor-element elementor-element-0899fbd elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="0899fbd" data-element_type="section">
   <div class="elementor-container elementor-column-gap-default">
     <div class="aux-parallax-section elementor-column elementor-col-33 elementor-top-column elementor-element elementor-element-94f4ef2" data-id="94f4ef2" data-element_type="column" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">

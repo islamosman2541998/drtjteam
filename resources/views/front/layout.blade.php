@@ -4,8 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="initial-scale=1,width=device-width">
 @include('front.partials.seo')
-<link rel="preload" href="{{ asset('assets/fonts/cairo/39475a8bf2c3.woff2') }}" as="font" type="font/woff2" crossorigin>
-{!! \App\Support\Theme::styles($styleKey ?? 'article') !!}
+@if (is_rtl())
+{{-- Arabic subset of Cairo: the hero and page headings use it --}}
+<link rel="preload" href="{{ asset('assets/fonts/cairo/93eb798906f2.woff2') }}" as="font" type="font/woff2" crossorigin>
+@endif
+{!! \App\Support\Theme::styles($styleKey ?? 'article', !empty($book)) !!}
 <link rel="stylesheet" href="{{ asset('assets/site.css') }}?v={{ config('app.asset_version') }}">
 <meta name="dt-vendor" content="{{ asset('vendor') }}">
 @include('front.partials.head-scripts')

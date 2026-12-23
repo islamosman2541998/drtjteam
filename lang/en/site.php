@@ -1,6 +1,10 @@
 <?php
 
 return [
+    'footer_links' => 'Quick links',
+    'footer_location' => 'Our location',
+    'story_eyebrow' => 'An inspiring story',
+    'story_read' => 'Read the full story',
     'home' => 'Home',
     'loading' => 'Loading',
     'more' => 'Read more',
