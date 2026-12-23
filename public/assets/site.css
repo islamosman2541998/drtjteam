@@ -673,3 +673,6 @@ html[dir=rtl] .page-title-section .aux-header-overlay { background-image: linear
   .aux-fs-popup.dt-mnav .aux-master-menu > li:nth-child(n+7) { animation-delay: .18s; }
 }
 @keyframes dt-mnav-in { from { opacity: 0; transform: translateY(8px); } }
+
+/* Home hero title is the page H1 (SEO); keep the spacing it had as an H2 */
+h1.aux-modern-heading-primary { line-height: 1.5 !important; margin: .2em 0 .5em !important; }

@@ -9,7 +9,7 @@
         <div class="elementor-element elementor-element-1d4fc3f elementor-invisible elementor-widget elementor-widget-aux_modern_heading" data-id="1d4fc3f" data-element_type="widget" data-settings="{&quot;_animation&quot;:&quot;fadeInUp&quot;,&quot;_animation_delay&quot;:500}" data-widget_type="aux_modern_heading.default">
           <div class="elementor-widget-container">
             <section class="aux-widget-modern-heading">
-              <div class="aux-widget-inner"><h2 class="aux-modern-heading-primary">{{ tsetting('home_hero_title', 'د.طــارق جابر') }}</h2><div class="aux-modern-heading-description"><p>{{ tsetting('home_hero_subtitle') }}</p></div></div>
+              <div class="aux-widget-inner"><h1 class="aux-modern-heading-primary">{{ tsetting('home_hero_title', 'د.طــارق جابر') }}</h1><div class="aux-modern-heading-description"><p>{{ tsetting('home_hero_subtitle') }}</p></div></div>
             </section>		</div>
         </div>
       </div>
