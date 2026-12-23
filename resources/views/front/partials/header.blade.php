@@ -27,7 +27,25 @@
 @include('front.partials.menu', ['items' => \App\Support\SiteData::menu('header'), 'switcher' => true])
 </ul>
                       </nav>
-                      <section class="aux-fs-popup aux-fs-menu-layout-center aux-indicator"><div class="aux-panel-close"><div class="aux-close aux-cross-symbol aux-thick-medium"></div></div><div class="aux-fs-menu" data-menu-title=""></div></section></div><link rel="stylesheet" href="{{ asset('assets/') }}/css/blocks/widget-bdf9e798.css">		</div>
+                      <section class="aux-fs-popup aux-fs-menu-layout-center aux-indicator dt-mnav"><div class="aux-panel-close"><div class="aux-close aux-cross-symbol aux-thick-medium"></div></div>
+                      {{-- Mobile menu panel: logo on top, the links (filled in by the theme), then phone and social links --}}
+                      <div class="dt-mnav__head"><a href="{{ lurl() }}"><img src="{{ media(setting('logo'), 'assets/media/2022/08/logo.png') }}" alt="{{ tsetting('site_name', 'دكتور طارق جابر / Dr Tariq jaber') }}" width="307" height="90" loading="lazy" decoding="async"></a></div>
+                      <div class="aux-fs-menu" data-menu-title=""></div>
+                      @php($mnavPhone = setting('contact_phone', '0558115585'))
+                      @php($mnavSocials = \App\Support\SiteData::socials('in_header'))
+                      <div class="dt-mnav__foot">
+                        @if ($mnavPhone)
+                        <a class="dt-mnav__phone" href="tel:{{ preg_replace('/[^0-9+]/', '', $mnavPhone) }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span dir="ltr">{{ $mnavPhone }}</span></a>
+                        @endif
+                        @if ($mnavSocials->isNotEmpty())
+                        <div class="dt-mnav__social">
+                          @foreach ($mnavSocials as $link)
+                          <a href="{{ $link->url }}" target="_blank" rel="noopener" aria-label="{{ ucfirst(preg_replace('/^(fab|fas|far)\s+fa-|^auxicon\s+/', '', $link->icon)) }}"><i class="{{ $link->icon }}" aria-hidden="true"></i></a>
+                          @endforeach
+                        </div>
+                        @endif
+                      </div>
+                    </section></div><link rel="stylesheet" href="{{ asset('assets/') }}/css/blocks/widget-bdf9e798.css">		</div>
                 </div>
               </div>
             </div>
