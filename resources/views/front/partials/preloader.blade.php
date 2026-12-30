@@ -13,9 +13,11 @@
 </div>
 <script>
 (function () {
+  // Speed: the page shows as soon as its HTML is ready (not after every image, map and script),
+  // and the loading screen never stays longer than 2.5 seconds whatever the dashboard says.
   var start = Date.now(),
-      minMs = {{ (int) round((float) setting('preloader_min_seconds', 3) * 1000) }},
-      maxMs = {{ (int) setting('preloader_max_seconds', 6) * 1000 }},
+      minMs = {{ min(1000, (int) round((float) setting('preloader_min_seconds', 0.5) * 1000)) }},
+      maxMs = {{ min(2500, max(1000, (int) round((float) setting('preloader_max_seconds', 2.5) * 1000))) }},
       done = false;
   function hide() {
     if (done) return;
@@ -26,9 +28,14 @@
     l.classList.add('dt-preloader--done');
     setTimeout(function () { l.style.setProperty('display', 'none', 'important'); }, 900);
   }
-  window.addEventListener('load', function () {
+  function ready() {
     setTimeout(hide, Math.max(0, minMs - (Date.now() - start)));
-  });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', ready);
+  } else {
+    ready();
+  }
   setTimeout(hide, Math.max(maxMs, minMs));
 })();
 </script>

@@ -1,3 +1,4 @@
+@push('preload')<link rel="preload" as="image" href="{{ media_img(setting('booking_bg'), 'assets/media/2022/08/doctor-istock-1113861-16539290861.jpg') }}" fetchpriority="high">@endpush
 <div data-elementor-type="wp-page" data-elementor-id="{{ $wp }}" class="elementor elementor-{{ $wp }}">
 @if ($page->content)<div class="dt-page-intro">{!! $page->content !!}</div>@endif
 @include('front.partials.booking-section', ['ids' => [

@@ -15,7 +15,10 @@ return [
 
     'name' => env('APP_NAME', 'Laravel'),
 
-    'asset_version' => env('ASSET_VERSION', '19'),
+    'asset_version' => env('ASSET_VERSION', '20'),
+
+    // One combined CSS file per group of shared theme files (App\Support\Theme::styles). false = one <link> per file.
+    'css_bundles' => (bool) env('CSS_BUNDLES', true),
 
     /*
     |--------------------------------------------------------------------------

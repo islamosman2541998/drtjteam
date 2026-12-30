@@ -15,7 +15,7 @@
             <section class="widget-container aux-widget-image aux-alignnone aux-parent-au720c5b55">
               <div class="aux-media-hint-frame ">
                 <div class="aux-media-image " >
-                  <img fetchpriority="high" decoding="async" alt="{{ tsetting('doctor_name') }}" class="aux-attachment aux-featured-image aux-attachment-id-96 aux-preload aux-has-preview" data-original-w="349" data-ratio="0.86" data-src="{{ $doctorImage }}" height="407" src="{{ setting('doctor_image') ? $doctorImage : asset('assets/media/2022/08/image-40x47.png') }}" width="349">
+                  <img fetchpriority="high" decoding="async" alt="{{ tsetting('doctor_name') }}" class="aux-attachment aux-featured-image aux-attachment-id-96" data-original-w="349" data-ratio="0.86" height="407" src="{{ $doctorImage }}" width="349">
                 </div>
               </div>
             </section>		</div>

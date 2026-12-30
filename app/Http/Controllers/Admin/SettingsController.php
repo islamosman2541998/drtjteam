@@ -115,8 +115,8 @@ class SettingsController extends Controller
             'preloader' => ['icon' => 'bi-hourglass-split', 'groups' => [
                 'preloader' => [
                     ['name' => 'preloader_enabled', 'type' => 'toggle', 'col' => 4],
-                    ['name' => 'preloader_min_seconds', 'type' => 'number', 'col' => 4, 'min' => 0, 'max' => 10, 'help' => __('admin.help.preloader_min')],
-                    ['name' => 'preloader_max_seconds', 'type' => 'number', 'col' => 4, 'min' => 1, 'max' => 20, 'help' => __('admin.help.preloader_max')],
+                    ['name' => 'preloader_min_seconds', 'type' => 'number', 'col' => 4, 'min' => 0, 'max' => 1, 'step' => 0.1, 'help' => __('admin.help.preloader_min')],
+                    ['name' => 'preloader_max_seconds', 'type' => 'number', 'col' => 4, 'min' => 1, 'max' => 2.5, 'step' => 0.1, 'help' => __('admin.help.preloader_max')],
                     ['name' => 'preloader_logo', 'type' => 'image', 'col' => 6],
                     ['name' => 'preloader_text', 'type' => 'text', 'trans' => true, 'col' => 6],
                     ['name' => 'preloader_bg', 'type' => 'color', 'col' => 4],
@@ -258,7 +258,7 @@ class SettingsController extends Controller
             $labels[$name] = $label;
             match ($field['type']) {
                 'image' => $rules[$name.'_file'] = 'nullable|'.Upload::IMAGE_RULE,
-                'number' => $rules[$name] = 'nullable|integer|min:'.($field['min'] ?? 0).'|max:'.($field['max'] ?? 100000),
+                'number' => $rules[$name] = 'nullable|'.(isset($field['step']) ? 'numeric' : 'integer').'|min:'.($field['min'] ?? 0).'|max:'.($field['max'] ?? 100000),
                 'email' => $rules[$name] = 'nullable|email|max:191',
                 'url' => $rules[$name] = 'nullable|url|max:500',
                 'color' => $rules[$name] = ['nullable', 'regex:/^#[0-9a-fA-F]{3,8}$/'],
@@ -282,7 +282,8 @@ class SettingsController extends Controller
                     $values[$name] = $request->boolean($name);
                     break;
                 case 'number':
-                    $values[$name] = $request->filled($name) ? (int) $request->input($name) : null;
+                    // Fields with a 'step' (like 0.5 seconds) keep their decimals.
+                    $values[$name] = $request->filled($name) ? (isset($field['step']) ? (float) $request->input($name) : (int) $request->input($name)) : null;
                     break;
                 case 'image':
                     if ($request->hasFile($name.'_file')) {

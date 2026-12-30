@@ -676,3 +676,7 @@ html[dir=rtl] .page-title-section .aux-header-overlay { background-image: linear
 
 /* Home hero title is the page H1 (SEO); keep the spacing it had as an H2 */
 h1.aux-modern-heading-primary { line-height: 1.5 !important; margin: .2em 0 .5em !important; }
+
+/* Speed: the page is drawn under the loading screen (which is opaque and covers the whole window)
+   instead of staying hidden until every file, map and script has loaded. */
+body.aux-page-preload #inner-body { opacity: 1 !important; visibility: visible !important; }

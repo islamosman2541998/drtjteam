@@ -128,7 +128,7 @@
           @default
             <input type="{{ in_array($type, ['email', 'url', 'number', 'password']) ? $type : 'text' }}" class="form-control {{ $invalid }}" id="{{ $inputId }}" name="{{ $inputName }}"
               value="{{ $type === 'password' ? '' : $current }}" @if ($inputDir) dir="{{ $inputDir }}" @endif
-              @isset($field['min']) min="{{ $field['min'] }}" @endisset @isset($field['max']) max="{{ $field['max'] }}" @endisset
+              @isset($field['min']) min="{{ $field['min'] }}" @endisset @isset($field['max']) max="{{ $field['max'] }}" @endisset @isset($field['step']) step="{{ $field['step'] }}" @endisset
               @if ($type === 'password') autocomplete="new-password" @endif
               @if ($counter) data-counter="{{ $counter }}" @endif @if (!empty($field['placeholder'])) placeholder="{{ $field['placeholder'] }}" @endif>
         @endswitch
