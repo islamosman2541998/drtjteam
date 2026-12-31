@@ -5,7 +5,7 @@
   <div class="dt-preloader__inner">
     <span class="dt-preloader__ring" aria-hidden="true"></span>
     <span class="dt-preloader__ring dt-preloader__ring--slow" aria-hidden="true"></span>
-    <img class="dt-preloader__logo" src="{{ media(setting('preloader_logo'), 'assets/media/2022/08/logo.png') }}" alt="" width="160" height="47">
+    <img class="dt-preloader__logo" src="{{ media_img(setting('preloader_logo'), 'assets/media/2022/08/logo.png') }}" alt="" width="160" height="47">
   </div>
   @if ($loadingText = tsetting('preloader_text'))
     <p class="dt-preloader__text">{{ $loadingText }}</p>

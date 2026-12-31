@@ -29,7 +29,7 @@
                       </nav>
                       <section class="aux-fs-popup aux-fs-menu-layout-center aux-indicator dt-mnav"><div class="aux-panel-close"><div class="aux-close aux-cross-symbol aux-thick-medium"></div></div>
                       {{-- Mobile menu panel: logo on top, the links (filled in by the theme), then phone and social links --}}
-                      <div class="dt-mnav__head"><a href="{{ lurl() }}"><img src="{{ media(setting('logo'), 'assets/media/2022/08/logo.png') }}" alt="{{ tsetting('site_name', 'دكتور طارق جابر / Dr Tariq jaber') }}" width="307" height="90" loading="lazy" decoding="async"></a></div>
+                      <div class="dt-mnav__head"><a href="{{ lurl() }}"><img src="{{ media_img(setting('logo'), 'assets/media/2022/08/logo.png') }}" alt="{{ tsetting('site_name', 'دكتور طارق جابر / Dr Tariq jaber') }}" width="307" height="90" loading="lazy" decoding="async"></a></div>
                       <div class="aux-fs-menu" data-menu-title=""></div>
                       @php($mnavPhone = setting('contact_phone', '0558115585'))
                       @php($mnavSocials = \App\Support\SiteData::socials('in_header'))

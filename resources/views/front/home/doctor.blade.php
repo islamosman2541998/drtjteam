@@ -10,7 +10,7 @@
             </div>
           </div>
         </div>
-        <div class="elementor-element elementor-element-e88b8b9 elementor-invisible elementor-widget elementor-widget-aux_image" data-id="e88b8b9" data-element_type="widget" data-settings="{&quot;_animation&quot;:&quot;fadeInUp&quot;,&quot;_animation_delay&quot;:600}" data-widget_type="aux_image.default">
+        <div class="elementor-element elementor-element-e88b8b9 elementor-widget elementor-widget-aux_image" data-id="e88b8b9" data-element_type="widget" data-widget_type="aux_image.default">
           <div class="elementor-widget-container">
             <section class="widget-container aux-widget-image aux-alignnone aux-parent-au720c5b55">
               <div class="aux-media-hint-frame ">
@@ -20,7 +20,7 @@
               </div>
             </section>		</div>
         </div>
-        <div class="elementor-element elementor-element-8847107 elementor-shape-square elementor-grid-0 e-grid-align-center elementor-invisible elementor-widget elementor-widget-social-icons" data-id="8847107" data-element_type="widget" data-settings="{&quot;_animation&quot;:&quot;fadeInUp&quot;,&quot;_animation_delay&quot;:700}" data-widget_type="social-icons.default">
+        <div class="elementor-element elementor-element-8847107 elementor-shape-square elementor-grid-0 e-grid-align-center elementor-widget elementor-widget-social-icons" data-id="8847107" data-element_type="widget" data-widget_type="social-icons.default">
           <div class="elementor-widget-container">
             @include('front.partials.social-icons', ['links' => \App\Support\SiteData::socials('in_doctor'), 'animation' => 'shrink', 'repeaters' => ['d9059b1', '44a74e2', '3714896', 'b3f998a', 'ca098c1']])
           </div>

@@ -17,7 +17,7 @@ Artisan::command('assets:optimize {--force : Rebuild every copy}', function () {
     $public = public_path();
     $made = 0;
 
-    // 1) WebP copies of PNG/JPEG files over 60 KB in assets/media and uploads (originals stay untouched).
+    // 1) WebP copies of PNG/JPEG files over 8 KB in assets/media and uploads (originals stay untouched).
     foreach (['assets/media', 'uploads'] as $dir) {
         if (! is_dir("$public/$dir")) {
             continue;

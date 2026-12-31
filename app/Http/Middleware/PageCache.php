@@ -15,7 +15,7 @@ class PageCache
     public function handle(Request $request, Closure $next)
     {
         if (! $this->cacheable($request)) {
-            return $next($request);
+            return $this->inlineCss($next($request));
         }
 
         // asset_version is part of the key so bumping it never serves pages that link old CSS/JS.
@@ -25,11 +25,21 @@ class PageCache
                 ->setPublic()->setMaxAge(0)->setSharedMaxAge((int) setting('page_cache_minutes', 60) * 60);
         }
 
-        $response = $next($request);
+        $response = $this->inlineCss($next($request));
         if ($response->getStatusCode() === 200 && str_contains((string) $response->headers->get('Content-Type'), 'text/html')
             && ! $request->session()->has('errors') && ! $request->session()->has('site_success')) {
             Cache::put($key, $response->getContent(), now()->addMinutes((int) setting('page_cache_minutes', 60)));
             $response->headers->set('X-Page-Cache', 'MISS');
+        }
+
+        return $response;
+    }
+
+    /** Small widget stylesheets inside the page become inline <style> (no extra requests on the first paint). */
+    protected function inlineCss($response)
+    {
+        if (str_contains((string) $response->headers->get('Content-Type'), 'text/html') && is_string($html = $response->getContent())) {
+            $response->setContent(\App\Support\Theme::inlineBlockCss($html));
         }
 
         return $response;

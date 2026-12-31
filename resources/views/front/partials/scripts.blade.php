@@ -1,4 +1,7 @@
 @php($a = fn ($p) => asset('assets/'.$p))
+<script id="jquery-core-js" src="{{ asset('assets/vendor/core/jquery/jquery.min.js') }}"></script>
+<script id="jquery-migrate-js" src="{{ asset('assets/vendor/core/jquery/jquery-migrate.min.js') }}"></script>
+<script id="auxin-modernizr-js" src="{{ asset('assets/theme/js/solo/modernizr-custom.min.js') }}"></script>
 <script id="imagesloaded-js" src="{{ $a('vendor/core/imagesloaded.min.js') }}"></script>
 <script id="masonry-js" src="{{ $a('vendor/core/masonry.min.js') }}"></script>
 <script id="auxin-plugins-js" src="{{ $a('theme/js/plugins.min.js') }}"></script>

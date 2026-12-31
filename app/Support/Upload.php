@@ -28,12 +28,12 @@ class Upload
     }
 
     /**
-     * Saves a lighter .webp copy next to a PNG/JPEG over 60 KB (the site shows it through media_img()).
+     * Saves a lighter .webp copy next to a PNG/JPEG over 8 KB (the site shows it through media_img()).
      * The copy is dropped when it saves less than 10%. Returns true when a copy was made.
      */
     public static function makeWebp(string $path, bool $force = false): bool
     {
-        if (! function_exists('imagewebp') || ! preg_match('/\.(png|jpe?g)$/i', $path) || ! is_file($path) || filesize($path) < 60 * 1024) {
+        if (! function_exists('imagewebp') || ! preg_match('/\.(png|jpe?g)$/i', $path) || ! is_file($path) || filesize($path) < 8 * 1024) {
             return false;
         }
         $webp = preg_replace('/\.(png|jpe?g)$/i', '.webp', $path);

@@ -1,5 +1,6 @@
 /* arabic */
 @font-face {
+  font-display: swap;
   font-family: 'Almarai';
   font-style: normal;
   font-weight: 300;
@@ -8,6 +9,7 @@
 }
 /* latin */
 @font-face {
+  font-display: swap;
   font-family: 'Almarai';
   font-style: normal;
   font-weight: 300;
@@ -16,6 +18,7 @@
 }
 /* arabic */
 @font-face {
+  font-display: swap;
   font-family: 'Almarai';
   font-style: normal;
   font-weight: 400;
@@ -24,6 +27,7 @@
 }
 /* latin */
 @font-face {
+  font-display: swap;
   font-family: 'Almarai';
   font-style: normal;
   font-weight: 400;
@@ -32,6 +36,7 @@
 }
 /* arabic */
 @font-face {
+  font-display: swap;
   font-family: 'Almarai';
   font-style: normal;
   font-weight: 700;
@@ -40,6 +45,7 @@
 }
 /* latin */
 @font-face {
+  font-display: swap;
   font-family: 'Almarai';
   font-style: normal;
   font-weight: 700;
@@ -48,6 +54,7 @@
 }
 /* arabic */
 @font-face {
+  font-display: swap;
   font-family: 'Almarai';
   font-style: normal;
   font-weight: 800;
@@ -56,6 +63,7 @@
 }
 /* latin */
 @font-face {
+  font-display: swap;
   font-family: 'Almarai';
   font-style: normal;
   font-weight: 800;
@@ -64,6 +72,7 @@
 }
 /* arabic */
 @font-face {
+  font-display: swap;
   font-family: 'Cairo';
   font-style: normal;
   font-weight: 200;
@@ -72,6 +81,7 @@
 }
 /* latin-ext */
 @font-face {
+  font-display: swap;
   font-family: 'Cairo';
   font-style: normal;
   font-weight: 200;
@@ -80,6 +90,7 @@
 }
 /* latin */
 @font-face {
+  font-display: swap;
   font-family: 'Cairo';
   font-style: normal;
   font-weight: 200;
@@ -88,6 +99,7 @@
 }
 /* arabic */
 @font-face {
+  font-display: swap;
   font-family: 'Cairo';
   font-style: normal;
   font-weight: 300;
@@ -96,6 +108,7 @@
 }
 /* latin-ext */
 @font-face {
+  font-display: swap;
   font-family: 'Cairo';
   font-style: normal;
   font-weight: 300;
@@ -104,6 +117,7 @@
 }
 /* latin */
 @font-face {
+  font-display: swap;
   font-family: 'Cairo';
   font-style: normal;
   font-weight: 300;
@@ -112,6 +126,7 @@
 }
 /* arabic */
 @font-face {
+  font-display: swap;
   font-family: 'Cairo';
   font-style: normal;
   font-weight: 400;
@@ -120,6 +135,7 @@
 }
 /* latin-ext */
 @font-face {
+  font-display: swap;
   font-family: 'Cairo';
   font-style: normal;
   font-weight: 400;
@@ -128,6 +144,7 @@
 }
 /* latin */
 @font-face {
+  font-display: swap;
   font-family: 'Cairo';
   font-style: normal;
   font-weight: 400;
@@ -136,6 +153,7 @@
 }
 /* arabic */
 @font-face {
+  font-display: swap;
   font-family: 'Cairo';
   font-style: normal;
   font-weight: 500;
@@ -144,6 +162,7 @@
 }
 /* latin-ext */
 @font-face {
+  font-display: swap;
   font-family: 'Cairo';
   font-style: normal;
   font-weight: 500;
@@ -152,6 +171,7 @@
 }
 /* latin */
 @font-face {
+  font-display: swap;
   font-family: 'Cairo';
   font-style: normal;
   font-weight: 500;
@@ -160,6 +180,7 @@
 }
 /* arabic */
 @font-face {
+  font-display: swap;
   font-family: 'Cairo';
   font-style: normal;
   font-weight: 600;
@@ -168,6 +189,7 @@
 }
 /* latin-ext */
 @font-face {
+  font-display: swap;
   font-family: 'Cairo';
   font-style: normal;
   font-weight: 600;
@@ -176,6 +198,7 @@
 }
 /* latin */
 @font-face {
+  font-display: swap;
   font-family: 'Cairo';
   font-style: normal;
   font-weight: 600;
@@ -184,6 +207,7 @@
 }
 /* arabic */
 @font-face {
+  font-display: swap;
   font-family: 'Cairo';
   font-style: normal;
   font-weight: 700;
@@ -192,6 +216,7 @@
 }
 /* latin-ext */
 @font-face {
+  font-display: swap;
   font-family: 'Cairo';
   font-style: normal;
   font-weight: 700;
@@ -200,6 +225,7 @@
 }
 /* latin */
 @font-face {
+  font-display: swap;
   font-family: 'Cairo';
   font-style: normal;
   font-weight: 700;
@@ -208,6 +234,7 @@
 }
 /* arabic */
 @font-face {
+  font-display: swap;
   font-family: 'Cairo';
   font-style: normal;
   font-weight: 800;
@@ -216,6 +243,7 @@
 }
 /* latin-ext */
 @font-face {
+  font-display: swap;
   font-family: 'Cairo';
   font-style: normal;
   font-weight: 800;
@@ -224,6 +252,7 @@
 }
 /* latin */
 @font-face {
+  font-display: swap;
   font-family: 'Cairo';
   font-style: normal;
   font-weight: 800;
@@ -232,6 +261,7 @@
 }
 /* arabic */
 @font-face {
+  font-display: swap;
   font-family: 'Cairo';
   font-style: normal;
   font-weight: 900;
@@ -240,6 +270,7 @@
 }
 /* latin-ext */
 @font-face {
+  font-display: swap;
   font-family: 'Cairo';
   font-style: normal;
   font-weight: 900;
@@ -248,6 +279,7 @@
 }
 /* latin */
 @font-face {
+  font-display: swap;
   font-family: 'Cairo';
   font-style: normal;
   font-weight: 900;

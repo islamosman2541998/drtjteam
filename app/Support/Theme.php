@@ -140,6 +140,7 @@ class Theme
             }
             $signature .= $href.'|'.filemtime($file).'|'.filesize($file).';';
         }
+        $signature .= 'min1'; // bump when the way bundles are built changes
         $name = '/assets/bundles/'.substr(md5($signature), 0, 16).'.css';
         $path = $public.$name;
         if (is_file($path)) {
@@ -157,7 +158,7 @@ class Theme
             $content = preg_replace('/^\xEF\xBB\xBF/', '', $content);
             $content = preg_replace('/@charset\s+[\'"][^\'"]*[\'"]\s*;/i', '', $content);
             $content = static::rebaseUrls($content, $href);
-            $css .= "/* {$href} */\n".trim($content)."\n";
+            $css .= static::minify($content)."\n";
         }
 
         $tmp = $path.'.'.getmypid().'.tmp';
@@ -176,6 +177,47 @@ class Theme
         }
 
         return $name;
+    }
+
+    /**
+     * <link>s to the small widget stylesheets inside the page (assets/css/blocks, under 6 KB, no url())
+     * become inline <style> tags; a repeated one is dropped. Bigger or missing files keep their link.
+     */
+    public static function inlineBlockCss(string $html): string
+    {
+        $seen = [];
+
+        return preg_replace_callback('#<link rel=["\']stylesheet["\'] href=["\'][^"\']*/assets/css/blocks/([\w.-]+\.css)["\']\s*/?>#', function ($m) use (&$seen) {
+            if (isset($seen[$m[1]])) {
+                return '';
+            }
+            $file = public_path('assets/css/blocks/'.$m[1]);
+            if (! is_file($file) || filesize($file) > 6 * 1024 || str_contains($css = (string) file_get_contents($file), 'url(')) {
+                return $m[0];
+            }
+            $seen[$m[1]] = true;
+
+            return '<style id="'.pathinfo($m[1], PATHINFO_FILENAME).'-css">'.static::minify(preg_replace('/^\xEF\xBB\xBF/', '', $css)).'</style>';
+        }, $html) ?? $html;
+    }
+
+    /**
+     * Safe CSS minify: drops comments and the spaces around { } ; , (text inside quotes is left alone).
+     * Spaces next to other characters stay, so selectors like ".a :hover" and calc(1px + 2px) keep their meaning.
+     */
+    protected static function minify(string $css): string
+    {
+        $out = '';
+        foreach (preg_split('/("(?:\\\\.|[^"\\\\])*"|\'(?:\\\\.|[^\'\\\\])*\'|\/\*.*?\*\/)/s', $css, -1, PREG_SPLIT_DELIM_CAPTURE) as $i => $part) {
+            if ($i % 2) {
+                $out .= str_starts_with($part, '/*') ? '' : $part; // a comment is dropped, a quoted string kept as is
+                continue;
+            }
+            $part = preg_replace('/\s+/', ' ', $part);
+            $out .= str_replace(';}', '}', preg_replace('/\s*([{};,])\s*/', '$1', $part));
+        }
+
+        return trim($out);
     }
 
     /** url(...) inside a stylesheet, rewritten so it still points to the same file from public/assets/bundles. */
